@@ -1,0 +1,4 @@
+button.c:14:5:isButtonPressed	16	static
+button.c:21:5:isButtonPressed1s	16	static
+button.c:29:6:subKeyProcess	16	static
+button.c:33:6:getKeyInput	16	static

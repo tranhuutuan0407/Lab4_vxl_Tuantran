@@ -1,0 +1,6 @@
+traffic.c:28:6:LED_TRAFFIC_INIT	8	static
+traffic.c:39:6:LED_TRAFFIC_LOAD_BUFFER	4	static
+traffic.c:52:6:LED_TRAFFIC_STORE_BUFFER	16	static
+traffic.c:57:6:LED_VERTICAL_RUN	8	static
+traffic.c:91:6:LED_HORIZONTAL_RUN	8	static
+traffic.c:124:6:LED_TRAFFIC_RUN	8	static

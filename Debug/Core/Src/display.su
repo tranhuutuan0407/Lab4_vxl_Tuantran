@@ -1,0 +1,6 @@
+display.c:14:6:display7SEG	24	static
+display.c:30:6:update7SEG	16	static
+display.c:74:6:updateLedBufferMode1	4	static
+display.c:117:6:updateLedBufferMode2	4	static
+display.c:126:6:updateLedBufferMode3	4	static
+display.c:135:6:updateLedBufferMode4	4	static
