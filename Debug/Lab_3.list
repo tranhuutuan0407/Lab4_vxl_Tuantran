@@ -37,13 +37,13 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  16 .debug_macro  00016e20  00000000  00000000  0002d170  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   0000bcd4  00000000  00000000  00043f90  2**0
+ 17 .debug_line   0000bcce  00000000  00000000  00043f90  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    00082b98  00000000  00000000  0004fc64  2**0
+ 18 .debug_str    00082b98  00000000  00000000  0004fc5e  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000053  00000000  00000000  000d27fc  2**0
+ 19 .comment      00000053  00000000  00000000  000d27f6  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00002998  00000000  00000000  000d2850  2**2
+ 20 .debug_frame  00002998  00000000  00000000  000d284c  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -2847,8 +2847,6 @@ uint32_t SCH_Add_Task(TaskFunction pFunction, uint32_t DELAY_MS, uint32_t PERIOD
     uint32_t taskIndex = 0;
  8001430:	2300      	movs	r3, #0
  8001432:	617b      	str	r3, [r7, #20]
-
-    // Tìm vị trí trống đầu tiên trong mảng task
     while ((taskIndex < SCH_MAX_TASKS) && (SCH_tasks_G[taskIndex].pTask != NULL)) {
  8001434:	e002      	b.n	800143c <SCH_Add_Task+0x18>
         taskIndex++;
@@ -2867,12 +2865,10 @@ uint32_t SCH_Add_Task(TaskFunction pFunction, uint32_t DELAY_MS, uint32_t PERIOD
  800144c:	2b00      	cmp	r3, #0
  800144e:	d1f2      	bne.n	8001436 <SCH_Add_Task+0x12>
     }
-
     if (taskIndex == SCH_MAX_TASKS) {
  8001450:	697b      	ldr	r3, [r7, #20]
  8001452:	2b0a      	cmp	r3, #10
  8001454:	d104      	bne.n	8001460 <SCH_Add_Task+0x3c>
-        // Mảng task đã đầy, ghi nhận lỗi
         Error_code_G = ERROR_SCH_TOO_MANY_TASKS;
  8001456:	4b20      	ldr	r3, [pc, #128]	; (80014d8 <SCH_Add_Task+0xb4>)
  8001458:	2201      	movs	r2, #1
@@ -2881,8 +2877,6 @@ uint32_t SCH_Add_Task(TaskFunction pFunction, uint32_t DELAY_MS, uint32_t PERIOD
  800145c:	230a      	movs	r3, #10
  800145e:	e033      	b.n	80014c8 <SCH_Add_Task+0xa4>
     }
-
-    // ----- BẮT ĐẦU VÙNG GĂNG (CRITICAL SECTION) -----
     __HAL_TIM_DISABLE_IT(&htim2, TIM_IT_UPDATE);
  8001460:	4b1e      	ldr	r3, [pc, #120]	; (80014dc <SCH_Add_Task+0xb8>)
  8001462:	681b      	ldr	r3, [r3, #0]
@@ -2891,8 +2885,6 @@ uint32_t SCH_Add_Task(TaskFunction pFunction, uint32_t DELAY_MS, uint32_t PERIOD
  8001468:	681b      	ldr	r3, [r3, #0]
  800146a:	f022 0201 	bic.w	r2, r2, #1
  800146e:	60da      	str	r2, [r3, #12]
-
-    // Thêm task mới vào mảng
     SCH_tasks_G[taskIndex].pTask = pFunction;
  8001470:	4a18      	ldr	r2, [pc, #96]	; (80014d4 <SCH_Add_Task+0xb0>)
  8001472:	697b      	ldr	r3, [r7, #20]
@@ -2930,8 +2922,6 @@ uint32_t SCH_Add_Task(TaskFunction pFunction, uint32_t DELAY_MS, uint32_t PERIOD
  80014b0:	330c      	adds	r3, #12
  80014b2:	2200      	movs	r2, #0
  80014b4:	701a      	strb	r2, [r3, #0]
-
-    // ----- KẾT THÚC VÙNG GĂNG -----
     __HAL_TIM_ENABLE_IT(&htim2, TIM_IT_UPDATE);
  80014b6:	4b09      	ldr	r3, [pc, #36]	; (80014dc <SCH_Add_Task+0xb8>)
  80014b8:	681b      	ldr	r3, [r3, #0]
@@ -2940,7 +2930,6 @@ uint32_t SCH_Add_Task(TaskFunction pFunction, uint32_t DELAY_MS, uint32_t PERIOD
  80014be:	681b      	ldr	r3, [r3, #0]
  80014c0:	f042 0201 	orr.w	r2, r2, #1
  80014c4:	60da      	str	r2, [r3, #12]
-
     return taskIndex;
  80014c6:	697b      	ldr	r3, [r7, #20]
 }
@@ -2956,7 +2945,6 @@ uint32_t SCH_Add_Task(TaskFunction pFunction, uint32_t DELAY_MS, uint32_t PERIOD
  80014e0:	cccccccd 	.word	0xcccccccd
 
 080014e4 <SCH_Delete_Task>:
-
 uint8_t SCH_Delete_Task(uint32_t taskID) {
  80014e4:	b480      	push	{r7}
  80014e6:	b083      	sub	sp, #12
@@ -2970,12 +2958,10 @@ uint8_t SCH_Delete_Task(uint32_t taskID) {
  80014f2:	4b21      	ldr	r3, [pc, #132]	; (8001578 <SCH_Delete_Task+0x94>)
  80014f4:	2202      	movs	r2, #2
  80014f6:	701a      	strb	r2, [r3, #0]
-        return 0; // Thất bại
+        return 0;
  80014f8:	2300      	movs	r3, #0
  80014fa:	e037      	b.n	800156c <SCH_Delete_Task+0x88>
     }
-
-    // Nếu vị trí đã trống sẵn thì cũng không thành công
     if (SCH_tasks_G[taskID].pTask == NULL) {
  80014fc:	4a1f      	ldr	r2, [pc, #124]	; (800157c <SCH_Delete_Task+0x98>)
  80014fe:	687b      	ldr	r3, [r7, #4]
@@ -3033,7 +3019,6 @@ uint8_t SCH_Delete_Task(uint32_t taskID) {
  8001554:	330c      	adds	r3, #12
  8001556:	2200      	movs	r2, #0
  8001558:	701a      	strb	r2, [r3, #0]
-
     __HAL_TIM_ENABLE_IT(&htim2, TIM_IT_UPDATE);
  800155a:	4b09      	ldr	r3, [pc, #36]	; (8001580 <SCH_Delete_Task+0x9c>)
  800155c:	681b      	ldr	r3, [r3, #0]
@@ -3042,8 +3027,7 @@ uint8_t SCH_Delete_Task(uint32_t taskID) {
  8001562:	681b      	ldr	r3, [r3, #0]
  8001564:	f042 0201 	orr.w	r2, r2, #1
  8001568:	60da      	str	r2, [r3, #12]
-
-    return 1; // Thành công
+    return 1;
  800156a:	2301      	movs	r3, #1
 }
  800156c:	4618      	mov	r0, r3
@@ -3108,7 +3092,7 @@ void SCH_Update(void) {
  80015d2:	681b      	ldr	r3, [r3, #0]
  80015d4:	2b00      	cmp	r3, #0
  80015d6:	d11a      	bne.n	800160e <SCH_Update+0x8a>
-                SCH_tasks_G[i].RunMe = 1; // Bật cờ để Dispatcher chạy
+                SCH_tasks_G[i].RunMe = 1;
  80015d8:	4a13      	ldr	r2, [pc, #76]	; (8001628 <SCH_Update+0xa4>)
  80015da:	687b      	ldr	r3, [r7, #4]
  80015dc:	011b      	lsls	r3, r3, #4
@@ -3125,7 +3109,6 @@ void SCH_Update(void) {
  80015f0:	681b      	ldr	r3, [r3, #0]
  80015f2:	2b00      	cmp	r3, #0
  80015f4:	d00b      	beq.n	800160e <SCH_Update+0x8a>
-                    // Nạp lại delay cho lần chạy tiếp theo
                     SCH_tasks_G[i].Delay = SCH_tasks_G[i].Period;
  80015f6:	4a0c      	ldr	r2, [pc, #48]	; (8001628 <SCH_Update+0xa4>)
  80015f8:	687b      	ldr	r3, [r7, #4]
@@ -3179,14 +3162,14 @@ void SCH_Dispatch_Tasks(void) {
  8001642:	781b      	ldrb	r3, [r3, #0]
  8001644:	2b00      	cmp	r3, #0
  8001646:	d017      	beq.n	8001678 <SCH_Dispatch_Tasks+0x4c>
-            (*SCH_tasks_G[i].pTask)(); // Chạy task
+            (*SCH_tasks_G[i].pTask)();
  8001648:	4a12      	ldr	r2, [pc, #72]	; (8001694 <SCH_Dispatch_Tasks+0x68>)
  800164a:	687b      	ldr	r3, [r7, #4]
  800164c:	011b      	lsls	r3, r3, #4
  800164e:	4413      	add	r3, r2
  8001650:	681b      	ldr	r3, [r3, #0]
  8001652:	4798      	blx	r3
-            SCH_tasks_G[i].RunMe = 0;   // Reset cờ
+            SCH_tasks_G[i].RunMe = 0;
  8001654:	4a0f      	ldr	r2, [pc, #60]	; (8001694 <SCH_Dispatch_Tasks+0x68>)
  8001656:	687b      	ldr	r3, [r7, #4]
  8001658:	011b      	lsls	r3, r3, #4
@@ -3194,8 +3177,6 @@ void SCH_Dispatch_Tasks(void) {
  800165c:	330c      	adds	r3, #12
  800165e:	2200      	movs	r2, #0
  8001660:	701a      	strb	r2, [r3, #0]
-
-            // Nếu là task chạy một lần, tự động xóa nó đi
             if (SCH_tasks_G[i].Period == 0) {
  8001662:	4a0c      	ldr	r2, [pc, #48]	; (8001694 <SCH_Dispatch_Tasks+0x68>)
  8001664:	687b      	ldr	r3, [r7, #4]
@@ -3215,11 +3196,9 @@ void SCH_Dispatch_Tasks(void) {
  800167e:	687b      	ldr	r3, [r7, #4]
  8001680:	2b09      	cmp	r3, #9
  8001682:	d9d9      	bls.n	8001638 <SCH_Dispatch_Tasks+0xc>
+            }
         }
     }
-
-    // "Cho Watchdog ăn" sau khi đã dispatch xong một lượt
-    // Đây là vị trí tốt để refresh, đảm bảo tất cả các task sẵn sàng đều đã được chạy
     HAL_IWDG_Refresh(&hiwdg);
  8001684:	4804      	ldr	r0, [pc, #16]	; (8001698 <SCH_Dispatch_Tasks+0x6c>)
  8001686:	f000 fc69 	bl	8001f5c <HAL_IWDG_Refresh>

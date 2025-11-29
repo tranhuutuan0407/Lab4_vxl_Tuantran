@@ -1,6 +1,6 @@
-sche.c:29:6:SCH_Init	16	static
-sche.c:36:10:SCH_Add_Task	32	static
-sche.c:65:9:SCH_Delete_Task	16	static
-sche.c:89:6:SCH_Update	16	static
-sche.c:107:6:SCH_Dispatch_Tasks	16	static
-sche.c:125:9:SCH_Get_Error_Code	4	static
+sche.c:7:6:SCH_Init	16	static
+sche.c:14:10:SCH_Add_Task	32	static
+sche.c:31:9:SCH_Delete_Task	16	static
+sche.c:51:6:SCH_Update	16	static
+sche.c:68:6:SCH_Dispatch_Tasks	16	static
+sche.c:81:9:SCH_Get_Error_Code	4	static
