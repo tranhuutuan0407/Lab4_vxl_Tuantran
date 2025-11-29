@@ -13,9 +13,9 @@
 #define GREEN_RED			13
 #define	YELLOW_RED			14
 
-#define AUTO_RED			21
-#define AUTO_YELLOW			31
-#define AUTO_GREEN			41
+#define EDIT_RED			21
+#define EDIT_YELLOW			31
+#define EDIT_GREEN			41
 #define SEG7_SCAN_TIME		40
 
 extern int status;

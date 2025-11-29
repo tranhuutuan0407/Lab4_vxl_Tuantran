@@ -169,7 +169,7 @@ void fsm_traffic_light(){
 
 	//MODE2
 	case MODE2:
-		status = AUTO_RED;
+		status = EDIT_RED;
 		//Set up RED LED
 		HAL_GPIO_WritePin(RED_1_GPIO_Port, RED_1_Pin, RESET);
 		HAL_GPIO_WritePin(YELLOW_1_GPIO_Port, YELLOW_1_Pin, SET);
@@ -189,7 +189,7 @@ void fsm_traffic_light(){
 		t = RED;
 		break;
 
-	case AUTO_RED:
+	case EDIT_RED:
 		if (timer_flag[2] == 1){
 			updateLedBufferMode2();
 			update7SEG(index_led);
@@ -222,7 +222,7 @@ void fsm_traffic_light(){
 
 	//MODE3
 	case MODE3:
-		status = AUTO_YELLOW;
+		status = EDIT_YELLOW;
 		//Set up YELLOW LED
 		HAL_GPIO_WritePin(RED_1_GPIO_Port, RED_1_Pin, SET);
 		HAL_GPIO_WritePin(YELLOW_1_GPIO_Port, YELLOW_1_Pin, RESET);
@@ -235,14 +235,14 @@ void fsm_traffic_light(){
 		updateLedBufferMode3();
 		update7SEG(index_led);
 
-		setTimer(2, SEG7_SCAN_TIME);			// Set timer for 7SEG LED
-		setTimer(3, 500);			// Set timer for blinking LED
-		clearTimer(0);				// Clear timer display LED in MODE1
-		clearTimer(1);				// Clear timer update buffer
+		setTimer(2, SEG7_SCAN_TIME);
+		setTimer(3, 500);
+		clearTimer(0);
+		clearTimer(1);
 		t = YELLOW;
 		break;
 
-	case AUTO_YELLOW:
+	case EDIT_YELLOW:
 		if (timer_flag[2] == 1){
 			updateLedBufferMode3();
 			update7SEG(index_led);
@@ -274,7 +274,7 @@ void fsm_traffic_light(){
 		break;
 	//MODE4
 	case MODE4:
-		status = AUTO_GREEN;
+		status = EDIT_GREEN;
 		//Set up GREEN LED
 		HAL_GPIO_WritePin(RED_1_GPIO_Port, RED_1_Pin, SET);
 		HAL_GPIO_WritePin(YELLOW_1_GPIO_Port, YELLOW_1_Pin, SET);
@@ -294,7 +294,7 @@ void fsm_traffic_light(){
 		t = GREEN;
 		break;
 
-	case AUTO_GREEN:
+	case EDIT_GREEN:
 		if (timer_flag[2] == 1){
 			updateLedBufferMode4();
 			update7SEG(index_led);
